@@ -20,7 +20,8 @@ end
 local function watch()
     local ped, now = PlayerPedId(), GetGameTimer()
     if not Bank.inside or Bank.phase() ~= 'idle' or IsEntityDead(ped) then heldSince = nil return 300 end
-    if now < askedAt + 1500 or harmless(ped) then heldSince = nil return 0 end
+    if harmless(ped) then heldSince = nil return 200 end
+    if now < askedAt + 1500 then heldSince = nil return 0 end
     if IsPedShooting(ped) then holdup() return 0 end
     if not Bank.aiming() then heldSince = nil return 0 end
     heldSince = heldSince or now
@@ -128,7 +129,8 @@ local function fill()
         bag = CreateObject(model, pos.x, pos.y, pos.z - 3.0, false, false, false)
         SetEntityCollision(bag, false, false)
         SetModelAsNoLongerNeeded(model)
-        local own, limit = -1, GetGameTimer() + 500
+        local own
+        local limit = GetGameTimer() + 500
         repeat Wait(0) own = NetworkGetLocalSceneFromNetworkId(scene) until own ~= -1 or GetGameTimer() > limit
         if own ~= -1 then PlaySynchronizedEntityAnim(bag, own, place.bag, F.dict, 1000.0, 8.0, 0, 1000.0) end
     end

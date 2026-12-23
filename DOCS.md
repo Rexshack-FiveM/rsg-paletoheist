@@ -84,5 +84,10 @@ Scouting and the military hardware mission, the armour and miniguns, the hired c
 Uses the shared webhook system of rsg-core, channel `paletoheist`. Set `set rsg_webhook_paletoheist "https://discord.com/api/webhooks/..."` (or the default `set rsg_webhook`) in server.cfg. Nothing is sent until a webhook is set.
 Events: `start`, `paid`, `lost`, `admin` (`Config.LogStart`, `LogPaid`, `LogLost`, `LogAdmin`). Use `/webhooktest paletoheist` to check it.
 
+## 1.0.1: fixes
+
+- The bank check runs less often while the player is unarmed.
+- Code cleaned up.
+
 ## Support
 https://buymeacoffee.com/rexshack · https://rexshack.tebex.store

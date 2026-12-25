@@ -31,7 +31,7 @@ See DOCS.md for details.
 The branch in Paleto Bay keeps working as a bank. The stolen money does not come out of the accounts of players, nor out of the vault of the branch's owner.
 
 ## Police and reputation
-- When the alarm goes off, everybody working as police gets a message and a mark on the map for 4 minutes. With 2 or more players working as police, no computer-controlled sheriffs are sent. `Config.MinPolice` can require police to be working first (off).
+- When the alarm goes off, everybody working as police gets a message and a mark on the map for 4 minutes. With 2 or more players working as police, no computer-controlled sheriffs are sent. At least 1 officer has to be on duty before it can start (`Config.MinPolice`).
 - Whoever is working as police or medic cannot take part.
 - **Reputation:** everybody who is paid gets 10 Street points and loses 10 Citizen points, once per heist, when rsg-reputation is running. Change it with `Config.Reputation`, or set it to `false`.
 

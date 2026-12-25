@@ -89,5 +89,8 @@ Events: `start`, `paid`, `lost`, `admin` (`Config.LogStart`, `LogPaid`, `LogLost
 - The bank check runs less often while the player is unarmed.
 - Code cleaned up.
 
+## 1.0.2: police needed
+`Config.MinPolice` is now 1, and it counts officers on duty in rsg-police (without rsg-police: everybody working the job). `/paletoheist` skips it, so staff can test alone.
+
 ## Support
 https://buymeacoffee.com/rexshack · https://rexshack.tebex.store

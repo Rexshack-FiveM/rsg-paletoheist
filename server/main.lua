@@ -87,6 +87,15 @@ local function police()
     for _, src in ipairs(players()) do if jobOf(src) == Config.Police.job then list[#list + 1] = src end end
     return list
 end
+
+-- Officers on duty, for Config.MinPolice. Without rsg-police everybody working the job counts.
+local function onDuty()
+    if GetResourceState('rsg-police') == 'started' then
+        local ok, list = pcall(function() return exports['rsg-police']:GetOfficers() end)
+        if ok and type(list) == 'table' then return #list end
+    end
+    return #police()
+end
 local function safeLeft() return math.ceil(bank.safe / math.max(1, Config.SafeMoney) * 100) end
 local function burned() return math.min(100, math.floor(bank.burn.done / math.max(1, Config.Torch.seconds) * 100)) end
 local function view()
@@ -136,11 +145,13 @@ local function join(src, cid)
     notify(src, 'joined', 'info')
 end
 
+local testing -- the staff member who used the test command: their next heist needs no police
 local function begin(src)
     if bank.phase ~= 'idle' then return fail(bank.phase == 'closed' and 'err_closed' or 'err_generic') end
     local cid, bad = allowed(src)
     if not cid then return bad end
-    if Config.MinPolice > 0 and #police() < Config.MinPolice then return fail('err_police') end
+    if testing ~= cid and Config.MinPolice > 0 and onDuty() < Config.MinPolice then return fail('err_police') end
+    testing = nil
     nextId = nextId + 1
     local now = os.time()
     bank.id, bank.phase, bank.till, bank.alarmAt, bank.lastNear = nextId, 'held', now + Config.HeistMinutes * 60, now + Config.AlarmSeconds, now
@@ -447,7 +458,7 @@ if Config.TestCommand then
         local cid = core:GetCitizenId(src)
         if not cid then return end
         fresh()
-        cooldown[cid] = nil
+        cooldown[cid], testing = nil, cid
         if runs[src] then runs[src] = nil syncRun(src) end
         if args[1] == 'open' then
             local res = begin(src)

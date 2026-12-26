@@ -92,5 +92,8 @@ Events: `start`, `paid`, `lost`, `admin` (`Config.LogStart`, `LogPaid`, `LogLost
 ## 1.0.2: police needed
 `Config.MinPolice` is now 1, and it counts officers on duty in rsg-police (without rsg-police: everybody working the job). `/paletoheist` skips it, so staff can test alone.
 
+## 1.1.0: security cameras
+With rsg-cctv running, the cameras of the bank decide what the police hear when the alarm goes off. Working cameras add a description of the crew. Dark ones leave only the part of the map: no blip and no description. Without rsg-cctv nothing changes.
+
 ## Support
 https://buymeacoffee.com/rexshack · https://rexshack.tebex.store

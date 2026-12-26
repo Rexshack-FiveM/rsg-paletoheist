@@ -44,6 +44,9 @@ Logged: heists started (`Config.LogStart`), money shared (`Config.LogPaid`), mon
 - The bank check runs less often while the player is unarmed.
 - Code cleaned up.
 
+## 1.1.0: security cameras
+With rsg-cctv running, the cameras of the bank decide what the police hear when the alarm goes off. Working cameras add a description of the crew. Dark ones leave only the part of the map: no blip and no description. Without rsg-cctv nothing changes.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

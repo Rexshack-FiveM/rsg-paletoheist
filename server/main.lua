@@ -176,10 +176,18 @@ Callback.register('holdup', function(src)
     return res
 end)
 
+-- What the security cameras of rsg-cctv make of the alarm: nil (no cameras, or no rsg-cctv), true (they saw it) or false (they are dark, and
+-- the police already got a vague warning instead of this one).
+local function cameras(site, people)
+    if GetResourceState('rsg-cctv') ~= 'started' then return nil end
+    local ok, res = pcall(function() return exports['rsg-cctv']:Alarm(site, people, 'robbery') end)
+    if ok then return res end
+end
 local function alarm()
     if bank.alarm then return end
     bank.alarm, bank.alarmTime = true, os.time()
     if not Config.Police.alert then return end
+    if cameras('paleto', bank.srcs) == false then return end
     core:NotifyJob(Config.Police.job, { description = L('police_alert'), type = 'warn', icon = 'shield' })
     if Config.Police.blip then for _, src in ipairs(police()) do TriggerClientEvent('rsg-paletoheist:client:alarm', src) end end
 end

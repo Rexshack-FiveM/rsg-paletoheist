@@ -47,6 +47,9 @@ Logged: heists started (`Config.LogStart`), money shared (`Config.LogPaid`), mon
 ## 1.1.0: security cameras
 With rsg-cctv running, the cameras of the bank decide what the police hear when the alarm goes off. Working cameras add a description of the crew. Dark ones leave only the part of the map: no blip and no description. Without rsg-cctv nothing changes.
 
+## 1.2.0: the computer behind the counter
+With rsg-puzzles running, somebody of the crew can find the password of the computer behind the counter (`E`). Every wave of sheriffs that is still to come then arrives 45 seconds later. It works once per heist, and is only offered while more sheriffs would come, so not when enough players work as police. Settings: `Config.Hack`. The place is an estimate, please check it in game: `Paleto.computer` in `shared/locations.lua`.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

@@ -47,5 +47,9 @@
   "err_full": "Tu bolsa está llena.",
   "err_cooldown": "Mantén un perfil bajo. Podrás repetirlo en %s min.",
   "err_police": "No hay suficientes policías de servicio.",
+  "target_hack": "Averiguar la contraseña del ordenador",
+  "prompt_hack": "Pulsa ~INPUT_CONTEXT~ para averiguar la contraseña del ordenador",
+  "hack_done": "Los sheriffs van al lugar equivocado. Llegan %s segundos más tarde.",
+  "err_hack_locked": "Bloqueado. Inténtalo otra vez en %s s.",
   "err_access": "No tienes permiso para hacer eso."
 }

@@ -47,5 +47,9 @@
   "err_full": "Votre sac est plein.",
   "err_cooldown": "Faites-vous oublier. Vous pourrez recommencer dans %s min.",
   "err_police": "Il n'y a pas assez de policiers en service.",
+  "target_hack": "Trouver le mot de passe de l'ordinateur",
+  "prompt_hack": "Appuie sur ~INPUT_CONTEXT~ pour trouver le mot de passe de l'ordinateur",
+  "hack_done": "Les shérifs sont partis au mauvais endroit. Ils arrivent %s secondes plus tard.",
+  "err_hack_locked": "Verrouillé. Réessaie dans %s s.",
   "err_access": "Vous n'avez pas le droit de faire cela."
 }

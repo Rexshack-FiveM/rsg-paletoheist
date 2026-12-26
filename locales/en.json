@@ -47,5 +47,9 @@
   "err_full": "Your bag is full.",
   "err_cooldown": "Lie low first. You can do this again in %s min.",
   "err_police": "There are not enough police on duty.",
+  "target_hack": "Find the computer's password",
+  "prompt_hack": "Press ~INPUT_CONTEXT~ to find the computer's password",
+  "hack_done": "The sheriffs were sent the wrong way. They come %s seconds later.",
+  "err_hack_locked": "Locked. Try again in %s s.",
   "err_access": "You are not allowed to do that."
 }

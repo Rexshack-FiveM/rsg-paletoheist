@@ -47,5 +47,9 @@
   "err_full": "Je tas is vol.",
   "err_cooldown": "Houd je eerst gedeisd. Je kunt dit over %s min weer doen.",
   "err_police": "Er is niet genoeg politie in dienst.",
+  "target_hack": "Wachtwoord van de computer achterhalen",
+  "prompt_hack": "Druk op ~INPUT_CONTEXT~ om het wachtwoord van de computer te achterhalen",
+  "hack_done": "De sheriffs zijn de verkeerde kant op gestuurd. Ze komen %s seconden later.",
+  "err_hack_locked": "Geblokkeerd. Probeer het over %s s opnieuw.",
   "err_access": "Dat mag je niet."
 }

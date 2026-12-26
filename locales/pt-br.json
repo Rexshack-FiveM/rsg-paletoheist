@@ -47,5 +47,9 @@
   "err_full": "Sua bolsa está cheia.",
   "err_cooldown": "Fique na moita. Você pode fazer isso de novo em %s min.",
   "err_police": "Não há policiais suficientes em serviço.",
+  "target_hack": "Descobrir a senha do computador",
+  "prompt_hack": "Pressione ~INPUT_CONTEXT~ para descobrir a senha do computador",
+  "hack_done": "Os xerifes foram para o lugar errado. Eles chegam %s segundos depois.",
+  "err_hack_locked": "Bloqueado. Tente de novo em %s s.",
   "err_access": "Você não tem permissão para fazer isso."
 }

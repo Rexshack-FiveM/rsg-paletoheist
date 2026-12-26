@@ -47,5 +47,9 @@
   "err_full": "Geanta ta este plină.",
   "err_cooldown": "Stai ascuns o vreme. Poți face asta din nou peste %s min.",
   "err_police": "Nu sunt destui polițiști în serviciu.",
+  "target_hack": "Află parola calculatorului",
+  "prompt_hack": "Apasă ~INPUT_CONTEXT~ ca să afli parola calculatorului",
+  "hack_done": "Șerifii au fost trimiși în locul greșit. Vin cu %s secunde mai târziu.",
+  "err_hack_locked": "Blocat. Încearcă din nou în %s s.",
   "err_access": "Nu ai voie să faci asta."
 }

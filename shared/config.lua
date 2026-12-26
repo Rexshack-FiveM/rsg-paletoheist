@@ -48,6 +48,15 @@ Config.Sheriffs = {
     accuracy = 12,            -- percent
 }
 
+-- The computer behind the counter. While the gate burns or the bags are filled, somebody of the crew can find its password once and send the
+-- sheriffs the wrong way. Needs rsg-puzzles, and is only offered while more sheriffs would come. false for none.
+Config.Hack = {
+    puzzle = 'password',      -- 'password' (put letters in order) or 'circuit' (line up the blocks of a circuit board)
+    level = 'normal',         -- 'easy', 'normal' or 'hard'. Tries and time are in the config of rsg-puzzles
+    delay = 45,               -- seconds every wave that is still to come arrives later
+    lock = 15,                -- seconds before the next try after it was not solved
+}
+
 -- Reputation for everybody who is paid, once per heist (needs rsg-reputation): points per track. Negative numbers take reputation away. false for none.
 Config.Reputation = { street = 10, citizen = -10 }
 

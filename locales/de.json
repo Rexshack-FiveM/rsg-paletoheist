@@ -47,5 +47,9 @@
   "err_full": "Deine Tasche ist voll.",
   "err_cooldown": "Tauch erst unter. Du kannst das in %s Min. wieder tun.",
   "err_police": "Es sind nicht genug Polizisten im Dienst.",
+  "target_hack": "Passwort des Computers herausfinden",
+  "prompt_hack": "Drücke ~INPUT_CONTEXT~, um das Passwort des Computers herauszufinden",
+  "hack_done": "Die Sheriffs wurden in die Irre geschickt. Sie kommen %s Sekunden später.",
+  "err_hack_locked": "Gesperrt. Versuch es in %s s noch einmal.",
   "err_access": "Das darfst du nicht."
 }

@@ -44,6 +44,7 @@ rsg-core 2.14.2 or newer (Discord channel `paletoheist`) and rsg-inventory 2.11.
 | `EscapeMinutes`, `MeetDistance` | The meeting point |
 | `UseTarget`, `Reach` | rsg-target next to the E key, and the distance to the gate and the safe |
 | `Sheriffs` | Waves, number, weapons, health and accuracy, or `enabled = false` |
+| `Hack` | The computer behind the counter: puzzle, level, delay and lock, or `false` |
 | `Reputation` | Points per track, negative to take them, or `false` |
 | `Police` | The alert and the mark on the map |
 | `BankBlip`, `PanelPosition` | Map and panel |
@@ -94,6 +95,9 @@ Events: `start`, `paid`, `lost`, `admin` (`Config.LogStart`, `LogPaid`, `LogLost
 
 ## 1.1.0: security cameras
 With rsg-cctv running, the cameras of the bank decide what the police hear when the alarm goes off. Working cameras add a description of the crew. Dark ones leave only the part of the map: no blip and no description. Without rsg-cctv nothing changes.
+
+## 1.2.0: the computer behind the counter
+With rsg-puzzles running, somebody of the crew can find the password of the computer behind the counter (`E`). Every wave of sheriffs that is still to come then arrives 45 seconds later. It works once per heist, and is only offered while more sheriffs would come, so not when enough players work as police. Settings: `Config.Hack`. The place is an estimate, please check it in game: `Paleto.computer` in `shared/locations.lua`.
 
 ## Support
 https://buymeacoffee.com/rexshack · https://rexshack.tebex.store

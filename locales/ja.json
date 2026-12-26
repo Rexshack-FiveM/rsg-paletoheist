@@ -47,5 +47,9 @@
   "err_full": "バッグがいっぱいだ。",
   "err_cooldown": "しばらく身を隠せ。%s分後にまたできる。",
   "err_police": "勤務中の警察官が足りない。",
+  "target_hack": "パソコンのパスワードを探る",
+  "prompt_hack": "~INPUT_CONTEXT~ でパソコンのパスワードを探る",
+  "hack_done": "保安官を別の場所へ向かわせた。到着が %s 秒遅れる。",
+  "err_hack_locked": "ロック中。%s 秒後にもう一度試してください。",
   "err_access": "その操作は許可されていません。"
 }

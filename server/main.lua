@@ -98,8 +98,24 @@ local function onDuty()
 end
 local function safeLeft() return math.ceil(bank.safe / math.max(1, Config.SafeMoney) * 100) end
 local function burned() return math.min(100, math.floor(bank.burn.done / math.max(1, Config.Torch.seconds) * 100)) end
+-- A puzzle of rsg-puzzles for a player: its number, or nil when it cannot be used. Its result can be asked once.
+local function newPuzzle(src, kind, level)
+    if GetResourceState('rsg-puzzles') ~= 'started' then return nil end
+    local ok, id = pcall(function() return exports['rsg-puzzles']:Create(src, kind, level) end)
+    return ok and id or nil
+end
+local function puzzleResult(src, id)
+    local ok, how = pcall(function() return exports['rsg-puzzles']:Result(src, id) end)
+    return ok and how or nil
+end
+-- Whether the computer behind the counter is of use now: more sheriffs would come, and nobody did it yet.
+local function hackable()
+    local S = Config.Sheriffs
+    return Config.Hack and (bank.phase == 'held' or bank.phase == 'vault') and not bank.hacked and S.enabled and (bank.wave or 0) < #S.waves
+        and not (S.skipWithPolice and #police() >= S.skipWithPolice) and GetResourceState('rsg-puzzles') == 'started' or false
+end
 local function view()
-    return { phase = bank.phase, alarm = bank.alarm == true, burnBy = bank.burn.by, burn = burned(), safe = safeLeft(), crew = bank.srcs,
+    return { phase = bank.phase, alarm = bank.alarm == true, hack = hackable(), burnBy = bank.burn.by, burn = burned(), safe = safeLeft(), crew = bank.srcs,
         sheriffs = bank.nets, count = bank.alive or 0, left = bank.till and math.max(0, bank.till - os.time()) or nil }
 end
 local function sync() TriggerClientEvent('rsg-paletoheist:client:bank', -1, view()) end
@@ -235,6 +251,38 @@ end)
 
 Callback.register('stop', function(src)
     if stopWork(src) then sync() end
+    return { ok = true }
+end)
+
+---------------------------------------------------------------- the computer: a puzzle, and the sheriffs come later when it is solved
+local function atComputer(src) return able(src) and gap(src, Paleto.computer) < Config.Reach + 2.0 end
+Callback.register('hack', function(src)
+    if not hackable() or not atComputer(src) then return fail('err_generic') end
+    local cid, bad = allowed(src)
+    if not cid then return bad end
+    local now, h = GetGameTimer(), bank.hack
+    if h and h.by ~= src and now - h.at < 180000 then return fail('err_taken') end
+    if bank.hackLock and now < bank.hackLock then return fail('err_hack_locked', math.ceil((bank.hackLock - now) / 1000)) end
+    local id = newPuzzle(src, Config.Hack.puzzle, Config.Hack.level)
+    if not id then return fail('err_generic') end
+    join(src, cid)
+    bank.hack = { by = src, id = id, at = now }
+    return { ok = true, id = id }
+end)
+Callback.register('hackDone', function(src)
+    local h = bank.hack
+    if not h or h.by ~= src then return fail('err_generic') end
+    bank.hack = nil
+    local how = puzzleResult(src, h.id)
+    if how == 'failed' then
+        bank.hackLock = GetGameTimer() + Config.Hack.lock * 1000
+        return fail('err_hack_locked', Config.Hack.lock)
+    end
+    if how == 'stopped' then return { ok = true } end
+    if how ~= 'solved' or not hackable() or not atComputer(src) then return fail('err_generic') end
+    bank.hacked, bank.delay = true, Config.Hack.delay -- read by server/sheriffs.lua
+    for _, m in ipairs(bank.srcs) do notify(m, 'hack_done', 'success', 'star', Config.Hack.delay) end
+    sync()
     return { ok = true }
 end)
 
@@ -485,6 +533,7 @@ end
 local function gone(src)
     runs[src] = nil
     for i = #bank.srcs, 1, -1 do if bank.srcs[i] == src then table.remove(bank.srcs, i) end end
+    if bank.hack and bank.hack.by == src then bank.hack = nil end
     if stopWork(src) then sync() end
 end
 AddEventHandler('rsg-core:server:playerUnloaded', gone)

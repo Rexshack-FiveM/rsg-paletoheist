@@ -9,6 +9,7 @@ Paleto = {
         { vector3(-106.227, 6467.968, 30.0), vector3(-101.954, 6471.887, 34.5), 4.75 },
     },
     back = { pos = vector3(-105.4, 6473.2, 31.6), radius = 5.0 }, -- the gate and the vault behind it
+    computer = vector3(-112.22, 6471.01, 31.63),                  -- behind the counter; an estimate, not in the scripts
     meet = vector3(1391.68, 3582.98, 34.75),                      -- behind the liquor store in Sandy Shores, where the story plans this heist
 }
 

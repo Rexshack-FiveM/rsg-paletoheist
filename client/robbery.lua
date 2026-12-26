@@ -146,6 +146,32 @@ local function fill()
     finish(ped, scene)
 end
 
+---------------------------------------------------------------- the computer behind the counter: a puzzle of rsg-puzzles
+-- A puzzle of rsg-puzzles. Waits for its end: 'solved', 'failed' or 'stopped', also when that resource is restarted meanwhile.
+local function shared(id, at, reach)
+    local how, done
+    CreateThread(function()
+        local ok, res = pcall(function() return exports['rsg-puzzles']:Play(id, { at = at, reach = reach }) end)
+        how, done = ok and res, true
+    end)
+    while not done and GetResourceState('rsg-puzzles') == 'started' do Wait(50) end
+    return how or 'stopped'
+end
+
+local HACK = 'anim_heist@hs3f@ig1_hack_keypad@arcade@male@'
+local function hack()
+    local ped, c = PlayerPedId(), Paleto.computer
+    local res = Bank.call('hack')
+    if not res then return end
+    SetPedCurrentWeaponVisible(ped, false, false, false, false)
+    if Bank.dict(HACK) then TaskPlayAnim(ped, HACK, 'hack_loop_var_01', 4.0, -4.0, -1, 1, 0.0, false, false, false) end
+    shared(res.id, c, Config.Reach + 1.5)
+    StopAnimTask(ped, HACK, 'hack_loop_var_01', 4.0)
+    RemoveAnimDict(HACK)
+    SetPedCurrentWeaponVisible(ped, true, false, false, false)
+    Bank.call('hackDone')
+end
+
 ---------------------------------------------------------------- the E key, and rsg-target next to it
 local JOBS = {
     { id = 'gate', phase = 'held', prompt = 'prompt_gate', label = 'target_gate', icon = 'fa-solid fa-fire', run = burn, at = Paleto.doors.gate.pos,
@@ -154,9 +180,11 @@ local JOBS = {
     { id = 'safe', phase = 'vault', prompt = 'prompt_safe', label = 'target_safe', icon = 'fa-solid fa-sack-dollar', run = fill, at = Paleto.work.pos + vector3(0.0, 0.0, 1.0),
         pos = function() return spot(Paleto.fill.dict, Paleto.fill.places[1].ped) end,
         can = function() return not (Bank.run and Bank.run.full) end },
+    { id = 'computer', prompt = 'prompt_hack', label = 'target_hack', icon = 'fa-solid fa-computer', run = hack, at = Paleto.computer,
+        pos = function() return Paleto.computer end, can = function() return Bank.state.hack == true end },
 }
 local function close(job, reach)
-    if Bank.phase() ~= job.phase or not Bank.free() or not job.can() then return false end
+    if job.phase and Bank.phase() ~= job.phase or not Bank.free() or not job.can() then return false end
     local at, pos = GetEntityCoords(PlayerPedId()), job.pos()
     if job.id == 'safe' then -- two people work here, so the second place counts as well
         local other = spot(Paleto.fill.dict, Paleto.fill.places[2].ped)

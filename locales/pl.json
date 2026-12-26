@@ -47,5 +47,9 @@
   "err_full": "Twoja torba jest pełna.",
   "err_cooldown": "Najpierw się przyczaj. Możesz to powtórzyć za %s min.",
   "err_police": "Na służbie jest za mało policjantów.",
+  "target_hack": "Znajdź hasło do komputera",
+  "prompt_hack": "Naciśnij ~INPUT_CONTEXT~, aby znaleźć hasło do komputera",
+  "hack_done": "Szeryfowie pojechali w złe miejsce. Przyjadą %s s później.",
+  "err_hack_locked": "Zablokowane. Spróbuj ponownie za %s s.",
   "err_access": "Nie wolno ci tego robić."
 }

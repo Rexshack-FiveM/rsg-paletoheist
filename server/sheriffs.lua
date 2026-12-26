@@ -93,7 +93,7 @@ function Heist.tickSheriffs(now)
     end
     local wave = (b.wave or 0) + 1
     local w = S.waves[wave]
-    if not w or now - b.alarmTime < w.after or (b.alive or 0) + w.cars * perCar > S.maxAlive then return end
+    if not w or now - b.alarmTime < w.after + (b.delay or 0) or (b.alive or 0) + w.cars * perCar > S.maxAlive then return end
     if S.skipWithPolice and #Heist.police() >= S.skipWithPolice then b.wave = wave return end
     local src = pick(b, 100.0)
     if not src then return end
